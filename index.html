@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>日本購物清單</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* 無印風：米白底、亞麻圖框、細線、炭灰字、少量酒紅。固定淺色 */
+:root,:root[data-theme]{color-scheme:light;--bg:#fbfaf7;--ink:#3b3733;--soft:#777069;--line:#dcd6cc;--tile:#ece7de;--red:#7d2f35;--panel:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Hiragino Sans","Microsoft JhengHei",sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100dvh}
+.in{width:100%;max-width:1120px;margin:0 auto;padding-inline:max(18px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.main,.ghost{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:3px;font-weight:500}
+.main{background:var(--ink);color:#fff}.ghost{background:none;border-color:var(--line)}
+.lab{display:block;font-size:14px;font-weight:500;margin-bottom:5px}
+.box{display:block;width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:3px;background:var(--panel);-webkit-appearance:none;appearance:none}
+.box::placeholder{color:#8d867e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* 獨立網頁檔：清單存在這個瀏覽器裡 */
+window.LOCAL=true;
+{
+const KEY='japan-list-v1',SEED={"items/seika-shampoo":{"name":"洗髮精","brand":"Seika","type":"美髮","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120001},"items/seika-hairmask":{"name":"髮膜","brand":"Seika","type":"美髮","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120002},"items/lululun-hydra-eye":{"name":"Hydra 眼膜","brand":"LuLuLun","type":"面膜","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120003},"items/ihada-sleeping-mask":{"name":"睡眠面膜","brand":"IHADA","type":"面膜","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120004},"items/attenir-cleansing-oil":{"name":"卸妝油","brand":"Attenir","type":"卸妝","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120005},"items/cezanne-highlighter":{"name":"提亮粉餅","brand":"CEZANNE","type":"打亮","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120006},"items/cezanne-concealer-01":{"name":"遮瑕 01","brand":"CEZANNE","type":"遮瑕","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120007,"picks":["crayon_01"]},"items/stain-remover-pen":{"name":"去漬筆","brand":"","type":"生活用品","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120008},"items/concealer":{"name":"遮瑕膏","brand":"","type":"遮瑕","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120009},"items/salonia-metal-comb":{"name":"金屬刮痧梳子","brand":"SALONIA","type":"美髮","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120010},"items/rosyrosa-puff":{"name":"粉撲","brand":"ROSY ROSA","type":"彩妝工具","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120011},"items/calypso-magic-concealer":{"name":"Magic Concealer 遮瑕","brand":"CALYPSO","type":"遮瑕","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120012},"items/tirtir-cushion":{"name":"氣墊","brand":"TIRTIR","type":"粉底","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120013},"items/kissme-mascara-remover":{"name":"睫毛卸除液","brand":"KISSME","type":"卸妝","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120014},"items/calamee-makeup-keep-pack":{"name":"持妝局部面膜","brand":"Calamee","type":"面膜","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120015},"items/mentholatum-acnes25":{"name":"Acnes25 藥用抗痘霜","brand":"曼秀雷敦","type":"藥妝","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120016},"items/canmake-blush":{"name":"腮紅","brand":"CANMAKE","type":"腮紅","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120017},"items/canmake-eyeliner":{"name":"眼線","brand":"CANMAKE","type":"眼線","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120018},"items/canmake-powder":{"name":"蜜粉","brand":"CANMAKE","type":"蜜粉","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120019},"items/canmake-mascara":{"name":"睫毛膏","brand":"CANMAKE","type":"睫毛彩妝","price":0,"qty":1,"store":"","note":"","url":"","photo":"","bought":false,"at":1797927120020}};
+let M,L=[];const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+M=load()||SEED;
+const put=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch{}L.forEach(f=>f())};
+addEventListener('storage',e=>{if(e.key===KEY){M=load()||SEED;L.forEach(f=>f())}});
+const doc=p=>({set:async d=>{M={...M,[p]:d};put()},update:async d=>{M={...M,[p]:{...M[p],...d}};put()},delete:async()=>{const n={...M};delete n[p];M=n;put()},
+ onSnapshot:f=>{const g=()=>f({exists:p in M,data:()=>M[p]});L.push(g);setTimeout(g)}});
+const col=c=>({add:async d=>doc(c+'/'+Date.now().toString(36)).set(d),onSnapshot:f=>{const g=()=>f({docs:Object.entries(M).filter(([k])=>k.startsWith(c+'/')).map(([k,v])=>({id:k.slice(c.length+1),data:()=>v})),metadata:{fromCache:false}});L.push(g);setTimeout(g)}});
+window.claude={use:async n=>n==='db'?{doc,collection:col}:null};
+const DEF=['name','brand','type','price','qty','store','note','url','picks'];
+const diff=()=>{const o={};for(const k in M)if(k.startsWith('items/')){const a=SEED[k]||{},b=M[k],d={};for(const f of DEF)if(JSON.stringify(b[f]??'')!==JSON.stringify(a[f]??''))d[f]=b[f];if(Object.keys(d).length||!SEED[k])o[k.slice(6)]=d}for(const k in SEED)if(!(k in M))o[k.slice(6)]=0;return o};
+const enc=o=>{let b='';for(const c of new TextEncoder().encode(JSON.stringify(o)))b+=String.fromCharCode(c);return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+const from=o=>{const n={...SEED};let t=Date.now();for(const id in o){const k='items/'+id;if(o[id]===0)delete n[k];else{const d={};for(const f of DEF)if(f in o[id])d[f]=o[id][f];n[k]={name:'',brand:'',type:'',price:0,qty:1,store:'',note:'',url:'',photo:'',bought:false,at:t++,...n[k],...d}}}return n};
+window.SHARE={link:()=>location.href.split('#')[0]+'#l='+enc(diff()),pending:null,use(){if(this.pending){M=from(this.pending);this.pending=null;put()}}};
+{const h=location.hash.match(/^#l=([\w-]+)$/);if(h){try{const o=dec(h[1]);if(load()&&JSON.stringify(diff())!==JSON.stringify(o))SHARE.pending=o;else if(!load()){M=from(o);try{localStorage.setItem(KEY,JSON.stringify(M))}catch{}}}catch{}try{history.replaceState(null,'',location.href.split('#')[0])}catch{}}}
+window.BACKUP={get:()=>JSON.stringify(M),set:t=>{const o=JSON.parse(t);if(!o||typeof o!=='object'||!Object.keys(o).some(k=>k.startsWith('items/')))throw 0;M=o;put()}};
+}
+</script>
+</head>
+<body>
+
+<style>
+header .in{display:flex;align-items:center;gap:14px;padding-block:18px 16px}
+h1{margin:0;font-size:19px;font-weight:500;line-height:1.4}
+header p{margin:0;color:var(--soft);font-size:14px;line-height:1.5}
+header button{margin-left:auto;flex:none}
+.tools{border-block:1px solid var(--line)}
+.tools .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:16px 18px}
+.wide{grid-column:1/-1}
+.sel{position:relative}.sel svg{position:absolute;right:13px;bottom:14px;pointer-events:none;color:var(--soft)}
+.sel .box{padding-right:36px;text-overflow:ellipsis}
+.find{position:relative}
+.find input::-webkit-search-cancel-button{display:none}
+.find button{position:absolute;right:1px;bottom:1px;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--soft)}
+@media(min-width:720px){.tools .in{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:auto}}
+.segs{display:flex;justify-content:space-between;gap:12px;padding-top:10px}
+.segs div{display:flex}
+.segs button{min-height:44px;padding:0 9px;border:0;background:none;color:var(--soft);font-size:14px}
+.segs div:first-child button:first-child{padding-left:0}.segs div:last-child button:last-child{padding-right:0}
+.segs button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+</style>
+<header><div class="in">
+  <div><h1>日本購物清單</h1><p id="sum">讀取中</p></div>
+  <button class="ghost" id="share" type="button">分享</button><button class="ghost" id="add" type="button">新增商品</button>
+</div></header>
+<div class="tools"><div class="in">
+  <div class="sel wide"><label class="lab" for="brand">品牌</label><select class="box" id="brand"><option value="*">全部品牌</option></select><svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 6 3l3.5 3.5M2.5 11.5 6 15l3.5-3.5"/></svg></div>
+  <div class="find"><label class="lab" for="q">搜尋商品</label><input class="box" id="q" type="search" placeholder="例如：腮紅、面膜" autocomplete="off" enterkeyhint="search"><button id="clr" type="button" aria-label="清除搜尋" hidden>×</button></div>
+  <div class="sel"><label class="lab" for="type">商品分類</label><select class="box" id="type"><option value="*">全部分類</option></select><svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 6 3l3.5 3.5M2.5 11.5 6 15l3.5-3.5"/></svg></div>
+</div></div>
+<div class="in"><div class="segs">
+  <div id="status" role="group" aria-label="購買狀態"><button type="button" data-v="all">全部</button><button type="button" data-v="todo">未買</button><button type="button" data-v="done">已買</button></div>
+  <div id="group" role="group" aria-label="排列方式"><button type="button" data-v="type">依分類排</button><button type="button" data-v="brand">依品牌排</button></div>
+</div></div>
+
+<style>
+main{flex:1;padding-block:6px 56px}
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:560px){#list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:820px){#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1080px){#list{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.open{flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;padding:0 0 14px;border:0;background:none;text-align:start}
+.open:focus-visible{outline-offset:-3px}
+.open>span{margin-inline:12px}
+.go{display:block;margin-top:3px;font-size:13px;color:var(--red);text-decoration:underline;text-underline-offset:3px}
+a.pic{text-decoration:none;color:inherit}a.pic:focus-visible{outline-offset:-3px}
+.pic{display:block;flex:none;aspect-ratio:1;background:#fff;overflow:hidden}
+.pic img{display:block;width:100%;height:100%}
+.wait{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;background:#f5f1ea}
+.wait b{font-size:15px;font-weight:500;overflow-wrap:anywhere}.wait span{display:flex;gap:5px}.wait i{width:14px;height:14px;border-radius:50%;border:1px solid rgb(0 0 0/.1)}.wait small{font-size:13px;color:var(--soft)}
+.pic img{object-fit:contain;padding:8%}
+.nm{display:block;margin-top:4px;font-size:15px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.mt,.nt,.pr{display:block;font-size:13px;line-height:1.55;color:var(--soft);overflow-wrap:anywhere;margin-top:1px}
+.nt{color:var(--ink)}
+.pr{color:var(--ink);font-size:15px;font-weight:500;margin-top:3px;font-variant-numeric:tabular-nums}
+.pr small{color:var(--soft);font-size:13px;font-weight:400;margin-left:6px}
+.ck,.cam{position:absolute;right:0;width:46px;height:46px;border:0;background:none;padding:0;display:grid;place-items:center}
+.ck{top:0}.ck i{width:26px;height:26px;border-radius:50%;border:1.3px solid #9a9187;background:rgb(255 255 255/.75);display:grid;place-items:center;color:transparent}
+.ck[aria-pressed=true] i{background:var(--red);border-color:var(--red);color:#fff}
+.card{container-type:inline-size}
+.cam{left:50%;right:auto;top:calc(100cqw - 50px);width:auto;height:44px;transform:translateX(-50%)}
+.cam span{display:block;background:#fff;border:1px solid var(--line);border-radius:3px;padding:4px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 16px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.strip p{margin:0}.strip .main{flex:none}
+.got .pic>*{opacity:.35}.got .nm{color:var(--soft);font-weight:500;text-decoration:line-through}
+.none{padding:48px 0;max-width:32em}
+.none h2{margin:0 0 6px;font-size:19px;font-weight:500}
+.none p{margin:0 0 18px;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .in{padding-block:16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+footer .box{width:96px;height:44px;font-size:16px;color:var(--ink)}
+</style>
+<main class="in">
+  <div class="strip" id="got" hidden><p>這是別人分享的清單。改用它會取代你現在的清單和打勾。</p><button class="main" type="button" id="got-y">改用這份</button><button class="ghost" type="button" id="got-n">保留我的</button></div>
+  <div class="strip" id="strip" hidden><p id="miss"></p><button class="main" type="button" id="go">補照片</button></div>
+  <div class="none" id="none"><h2 id="nh">讀取清單中</h2><p id="np">稍等一下。</p><div id="nb"></div></div>
+  <ul id="list"></ul>
+</main>
+<footer><div class="in"><label for="rate">1 日圓約等於</label><input class="box" id="rate" inputmode="decimal" autocomplete="off" placeholder="匯率"><span>台幣，填了會一起顯示台幣金額</span></div><div class="in"><details><summary>搬到另一台裝置</summary><p>清單存在這個瀏覽器裡。要搬到手機或另一台電腦，把下面的文字複製過去，貼上後按「套用」。</p><textarea class="box" id="bk" rows="3" aria-label="清單備份文字"></textarea><button class="ghost" type="button" id="bk-go">套用</button> <span id="bk-msg" role="status"></span></details></div></footer>
+<style>footer details{width:100%}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}#share{margin-left:auto}#share+#add{margin-left:0}@media(max-width:480px){header .in{gap:8px}header .ghost{padding:0 12px}}#got{flex-wrap:wrap}#got p{flex:1 1 240px}footer details p{margin:0 0 10px}footer textarea.box{width:100%;height:auto;margin-bottom:10px}</style>
+<script>{const b=document.getElementById('bk'),m=document.getElementById('bk-msg');b.closest('details').ontoggle=()=>{b.value=BACKUP.get();m.textContent=''};
+const g=document.getElementById('got'),sb=document.getElementById('share');let st;
+if(SHARE.pending)g.hidden=false;
+document.getElementById('got-y').onclick=()=>{SHARE.use();g.hidden=true};document.getElementById('got-n').onclick=()=>{SHARE.pending=null;g.hidden=true};
+const say=t=>{sb.textContent=t;clearTimeout(st);st=setTimeout(()=>sb.textContent='分享',2500)};
+sb.onclick=async()=>{if(location.protocol==='file:'){say('請先放上網');return}const url=SHARE.link();
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:document.title,url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);say('已複製連結')}catch{const d=b.closest('details');d.open=true;setTimeout(()=>{b.value=url;b.select();m.textContent='請複製上面這串連結'},50)}};
+document.getElementById('bk-go').onclick=()=>{try{BACKUP.set(b.value);m.textContent='套用好了'}catch{m.textContent='這段文字讀不出來，請重新複製。'}}}</script>
+
+<style>
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);width:min(520px,100%);max-width:100%;max-height:92dvh;border-radius:4px;margin:auto}
+dialog::backdrop{background:rgb(59 55 51/.5)}
+@media(max-width:600px){dialog{margin:auto 0 0;border-radius:10px 10px 0 0;width:100%}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:20px 20px 0}
+form>*{grid-column:1/-1}form>.half{grid-column:auto}
+form h2{margin:0;font-size:18px;font-weight:500}
+form textarea.box{height:auto;padding-block:10px;resize:vertical}
+.ph .pic{border:1px solid var(--line);border-radius:4px}
+.ph{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.ph p{margin:0 0 10px;font-size:14px;color:var(--soft)}
+.ph div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ph label{display:inline-flex;align-items:center;cursor:pointer}
+.ph input{position:absolute;opacity:0;width:1px;height:1px}
+.ph input:focus-visible+label{outline:2px solid var(--red);outline-offset:2px}
+.ph a{color:var(--red);font-size:15px;padding-block:10px}
+.ph.over .pic{outline:2px dashed var(--red);outline-offset:-6px}
+.sug{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.sug button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:3px;background:#f3efe8;font-size:14px}
+.act{position:sticky;bottom:0;display:flex;gap:10px;background:var(--panel);border-top:1px solid var(--line);margin:0 -20px;padding:12px 20px max(12px,env(safe-area-inset-bottom))}
+.act .main{flex:1}#del{color:var(--red)}
+.err{margin:0;color:var(--red);font-weight:500}
+#toast{position:fixed;z-index:20;left:16px;right:16px;bottom:20px;max-width:420px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:4px;padding:6px 6px 6px 16px;min-height:52px}
+#toast button{border:0;background:none;font-weight:500;min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px}
+</style>
+<style>
+.fill{padding:20px;display:grid;gap:14px}
+.fill h2{margin:0;font-size:20px;font-weight:700;line-height:1.4}
+.fill p{margin:0;color:var(--soft);font-size:14px}
+.fill a.main{display:flex;align-items:center;justify-content:center;min-height:50px;text-decoration:none;text-align:center;padding-block:8px}
+#zone{position:relative;min-height:190px;display:grid;place-items:center;text-align:center;padding:18px;border:1.5px dashed #a79d90;border-radius:3px;background:var(--tile);color:var(--ink);caret-color:transparent;cursor:pointer;overflow:hidden;white-space:pre-line}
+#zone:focus{outline:2px solid var(--red);outline-offset:2px}
+#zone img{max-width:100%;max-height:230px;mix-blend-mode:multiply;display:block}
+.fill .row{display:flex;flex-wrap:wrap;gap:10px}.fill .row>*{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center}
+.fill .row label{cursor:pointer}
+#n-file{position:absolute;opacity:0;width:1px;height:1px}#n-file:focus-visible+.row label{outline:2px solid var(--red)}
+</style>
+<dialog id="fill" aria-labelledby="n-name"><div class="fill">
+  <div><p id="n-no"></p><h2 id="n-name"></h2></div>
+  <a class="main" id="n-find" target="_blank" rel="noopener" href="https://www.google.com/search?udm=2">找這件的產品照</a>
+  <div id="zone" contenteditable="true" role="textbox" aria-label="在這裡貼上圖片" tabindex="0" spellcheck="false" inputmode="none"></div>
+  <p class="err" id="n-err" role="alert" hidden></p>
+  <input id="n-file" type="file" accept="image/*">
+  <div class="row"><label class="ghost" for="n-file">選手機或電腦裡的照片</label><button class="ghost" type="button" id="n-skip">跳過</button><button class="ghost" type="button" id="n-end">結束</button></div>
+</div></dialog>
+<dialog id="dlg" aria-labelledby="ft"><form id="form" novalidate autocomplete="off">
+  <h2 id="ft">新增商品</h2>
+  <div class="ph" id="photo" hidden><span class="pic" id="prev"></span><section><p>複製圖片後在這裡貼上，或選一張照片。</p><div><input id="f-file" type="file" accept="image/*"><label class="ghost" for="f-file">選照片</label><a id="look" target="_blank" rel="noopener" href="https://www.google.com/search?udm=2">上網找圖</a></div></section></div>
+  <div><label class="lab" for="f-name">商品名稱</label><input class="box" id="f-name" maxlength="120"></div>
+  <div><label class="lab" for="f-brand">品牌</label><input class="box" id="f-brand" maxlength="60"><div class="sug" id="s-brand"></div></div>
+  <div><label class="lab" for="f-type">分類</label><input class="box" id="f-type" maxlength="40"><div class="sug" id="s-type"></div></div>
+  <div class="half"><label class="lab" for="f-price">日圓單價</label><input class="box" id="f-price" inputmode="numeric"></div>
+  <div class="half"><label class="lab" for="f-qty">數量</label><input class="box" id="f-qty" inputmode="numeric"></div>
+  <div><label class="lab" for="f-store">在哪裡買</label><input class="box" id="f-store" maxlength="80"></div>
+  <div><label class="lab" for="f-note">備註</label><textarea class="box" id="f-note" rows="2" maxlength="500" placeholder="色號、尺寸、幫誰買"></textarea></div>
+  <div><label class="lab" for="f-url">商品連結</label><input class="box" id="f-url" inputmode="url" placeholder="https://"></div>
+  <p class="err" id="err" role="alert" hidden></p>
+  <div class="act"><button class="ghost" id="del" type="button">刪除</button><button class="ghost" id="cancel" type="button">取消</button><button class="main" id="save" type="submit">儲存</button></div>
+</form></dialog>
+<style>
+#view{width:min(480px,100%)}
+.vw{display:flex;flex-direction:column;max-height:92dvh}
+.vw header{display:flex;align-items:center;gap:12px;padding:14px 16px 10px 20px}
+.vw header h2{margin:0;font-size:18px;font-weight:700;line-height:1.4;flex:1}
+.vw header p{font-size:13px}
+.vw header .ghost{margin:0}
+.vb{grid-auto-rows:max-content;align-content:start;overflow-y:auto;padding:0 20px 16px;display:grid;gap:12px;flex:1}
+.big{position:relative;height:min(290px,35dvh)}
+.big>span{display:grid;align-items:center;height:100%}
+.big a{display:block;height:100%;min-height:0}
+.big img{min-height:0;display:block;width:100%;height:100%;object-fit:contain}
+.dot{width:min(190px,60%);height:auto!important;aspect-ratio:1;border-radius:50%;margin:auto;border:1px solid rgb(0 0 0/.1)}
+.big .wait{border-radius:6px}
+.nav{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:22px;line-height:1;color:var(--red);padding:0 0 3px}
+.nav:disabled{visibility:hidden}#v-l{left:-4px}#v-r{right:-4px}
+.big .cam{top:auto;bottom:2px;position:absolute;border:0;background:none;padding:0;cursor:pointer}
+.cap{margin:0;text-align:center;font-size:15px;min-height:24px}
+.sw{display:flex;gap:4px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin}
+.sw button{flex:none;width:82px;padding:8px 4px;border:1px solid transparent;border-radius:6px;background:none;font-size:12px;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:6px;overflow-wrap:anywhere}
+.sw button[aria-pressed=true]{border-color:var(--red);background:#fbf4f3}
+.sw i{flex:none;position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgb(0 0 0/.12);background-size:cover;background-position:center}
+.sw .on i::after{content:"";position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.tip{margin:0;padding:10px 12px;background:#f5f1ea;border-radius:4px;font-size:14px;line-height:1.55}
+@media(pointer:coarse){.tip{display:none}}
+.meta{margin:0;color:var(--soft);font-size:14px}.meta a{color:var(--red)}
+.vw .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vw .two:has([hidden]){grid-template-columns:minmax(0,1fr)}
+[aria-pressed=true].ghost{border-color:var(--red);color:var(--red)}
+.vf{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:12px 20px max(12px,env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+#v-file{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<dialog id="view" aria-labelledby="v-name"><div class="vw">
+  <header><div style="flex:1"><h2 id="v-name"></h2><p id="v-sub"></p></div><button class="ghost" type="button" id="v-end">關閉</button></header>
+  <div class="vb">
+    <div class="big"><span id="v-pic"></span><button class="nav" type="button" id="v-l" aria-label="上一個色號">‹</button><button class="nav" type="button" id="v-r" aria-label="下一個色號">›</button><label class="cam" for="v-file" id="v-cam"><span>放照片</span></label><input id="v-file" type="file" accept="image/*"></div>
+    <p class="cap" id="v-cap"></p>
+    <p class="tip" id="v-tip">在官方頁的圖片上按右鍵選「複製圖片」，或按 Win+Shift+S 框選截圖，回來點一下這裡，按 Ctrl+V。</p>
+    <div class="sel" id="v-lw"><label class="lab" for="v-line">款式</label><select class="box" id="v-line"></select><svg width="12" height="18" viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 6 3l3.5 3.5M2.5 11.5 6 15l3.5-3.5"/></svg></div>
+    <div class="sw" id="v-sw" role="group" aria-label="色號"></div>
+    <p class="meta" id="v-meta"></p>
+    <div class="two"><button class="main" type="button" id="v-pick"></button><button class="ghost" type="button" id="v-buy">已買到</button></div>
+    <button class="ghost" type="button" id="v-edit">編輯商品資料</button>
+  </div>
+  <div class="vf"><button class="ghost" type="button" id="v-prev">上一款</button><span id="v-no"></span><button class="ghost" type="button" id="v-next">下一款</button></div>
+</div></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">復原</button></div>
+
+<script>
+{
+/* 還沒有照片時：品牌名加色塊 */
+const art=i=>{const L=lines(i),ps=picks(i),cs=(ps.length?ps.map(p=>p.c):kids(L[0])).slice(0,6);return `<span class="wait"><b>${esc(i.brand||i.name||'')}</b>${cs.length?`<span>${cs.map(c=>`<i style="background:${hex(c.h)}"></i>`).join('')}</span>`:''}<small>還沒放照片</small></span>`};
+const hex=h=>/^#[0-9a-f]{6}$/i.test(h||'')?h:'#e9e4dc';
+
+/* ---------- 清單 ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TYPES=['遮瑕','粉底','蜜粉','打亮','腮紅','修容','眼影','眼線','睫毛彩妝','唇彩','妝前乳','彩妝工具','卸妝','保養','面膜','美髮','藥妝','零食','食品飲料','服飾','包包鞋子','電器','文具雜貨','生活用品'];
+const FIELDS=['name','brand','type','price','qty','store','note','url'];
+const NOB='未填品牌',NOT='未分類';
+const S0={q:'',brand:null,type:null,status:'all',group:'type'},st={...S0};
+let db=null,assets=null,items=[],phase='load',rate=0,edit=null,busy=false,undo=null,tt=0,shot=null,cur=null,sending=false,shown=[],V=null;
+const cards=new Map(),chain=new Map();
+const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const num=v=>{const n=parseFloat(String(v??'').normalize('NFKC').replace(/[^\d.]/g,''));return isFinite(n)?n:0};
+const yen=n=>'¥'+Math.round(n).toLocaleString('en-US');
+const nt=n=>'約 NT$'+Math.round(n*rate).toLocaleString('en-US');
+const REMOTE=!!window.LOCAL; /* 只有獨立網頁檔能載入外部網站的圖 */
+const src=id=>/^https:/.test(id)?id:'/_blob/'+encodeURIComponent(id);
+let CAT={}; /* 款式與色號，來自 catalog.json，以商品 id 對應 */
+const lines=i=>Array.isArray(CAT[i.id])?CAT[i.id]:[];
+const kids=l=>Array.isArray(l?.s)?l.s:[];
+const keyOf=(l,c)=>l.k+'_'+c;
+const picks=i=>(Array.isArray(i.picks)?i.picks:[]).map(k=>{for(const l of lines(i))for(const c of kids(l))if(keyOf(l,c.c)===k)return{k,l,c}}).filter(Boolean);
+const far=i=>{const p=picks(i)[0],l=p?p.l:lines(i)[0],c=p?p.c:kids(l)[0];return REMOTE?c?.i||l?.i||'':''};
+const page=(i,l,c)=>link(c?.u)||link(l?.u)||link(i.url);
+const home=i=>{const p=picks(i)[0],l=p?p.l:lines(i)[0];return page(i,l,p?p.c:kids(l)[0])};
+const own=i=>picks(i).map(p=>i.pics?.[p.k]).find(Boolean)||i.photo||Object.values(i.pics||{}).find(Boolean)||'';
+const cover=i=>own(i)||far(i);
+const img=(id,i)=>`<img src="${esc(src(id))}" alt="" loading="lazy"${i?` data-f="${esc(i.id)}"`:''}>`;
+const pic=i=>cover(i)?img(cover(i),i):art(i);
+const unit=i=>num(i.price)||picks(i).reduce((t,p)=>t+num(p.l.p),0)||(lines(i).length===1?num(lines(i)[0].p):0);
+/* 圖載入失敗就換回品牌名 */
+document.addEventListener('error',e=>{const m=e.target;if(m.tagName==='IMG'&&m.dataset.f){const i=items.find(x=>x.id===m.dataset.f);if(i)m.outerHTML=art(i)}},true);
+const shade=c=>c.n?`[${c.c}] ${c.n}`:c.c;
+const link=u=>/^https:\/\//i.test(u||'')?u:'';
+const ord=(f,v)=>v===''?999:f==='type'&&TYPES.includes(v)?TYPES.indexOf(v):500;
+const by=f=>(a,b)=>ord(f,a)-ord(f,b)||a.localeCompare(b,'zh-Hant');
+function match(i,skip){
+  if(skip!=='brand'&&st.brand!==null&&(i.brand||'')!==st.brand)return false;
+  if(skip!=='type'&&st.type!==null&&(i.type||'')!==st.type)return false;
+  if(st.status==='todo'&&i.bought||st.status==='done'&&!i.bought)return false;
+  const hay=norm([i.name,i.brand,i.type,i.store,i.note,...lines(i).flatMap(l=>[l.n,l.jp,...kids(l).map(c=>c.c+' '+c.n)])].join(' '));
+  return norm(st.q).split(/\s+/).every(w=>hay.includes(w));
+}
+function card(i){
+  const key=JSON.stringify([i,rate,!!assets]),old=cards.get(i.id);
+  if(old&&old.key===key)return old.el;
+  const el=old?old.el:document.createElement('li'),q=Math.max(1,num(i.qty)||1),p=unit(i),u=home(i),ps=picks(i),cv=cover(i),nl=lines(i),nc=nl.reduce((t,l)=>t+kids(l).length,0),lo=nl.map(l=>num(l.p)).filter(Boolean),id=esc(i.id),nm=esc(i.name);
+  el.className='card'+(i.bought?' got':'');
+  el.innerHTML=`${u?`<a class="pic" href="${esc(u)}" target="_blank" rel="noopener" aria-label="到 ${esc(i.brand)} ${nm} 的商品網頁">${pic(i)}</a>`:`<span class="pic" data-open="${id}">${pic(i)}</span>`}<button type="button" class="open" id="o-${id}" data-open="${id}" aria-label="${esc(i.brand)} ${nm}，看細節"><span class="nm">${nm}</span><span class="mt">${esc([i.brand||NOB,i.type||NOT].join(' · '))}</span>${p?`<span class="pr">${yen(p)}${q>1?' × '+q:''}${rate?`<small>${nt(p*q)}</small>`:''}</span>`:lo.length?`<span class="mt">${yen(Math.min(...lo))}${Math.max(...lo)>Math.min(...lo)?' 到 '+yen(Math.max(...lo)):''}</span>`:q>1?`<span class="mt">數量 ${q}</span>`:''}${ps.length?ps.map(x=>`<span class="nt">${esc((nl.length>1?x.l.n+' ':'')+shade(x.c))}</span>`).join(''):nc||nl.length>1?`<span class="go">${nl.length>1?nl.length+' 款':''}${nc?(nl.length>1?' ':'')+nc+' 色':''}，點這裡選</span>`:''}${i.store?`<span class="mt">在 ${esc(i.store)} 買</span>`:''}${i.note?`<span class="nt">${esc(i.note)}</span>`:''}</button><button type="button" class="ck" id="h-${id}" data-buy="${id}" aria-pressed="${!!i.bought}" aria-label="${nm}已買" title="已買"><i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.4 5.6 10.5 11.5 4"/></svg></i></button>`;
+  cards.set(i.id,{key,el});return el;
+}
+function menu(f,label,none){
+  const all=[...new Set(items.map(i=>i[f]||''))].sort(by(f)),n=v=>items.filter(i=>(i[f]||'')===v&&match(i,f)).length;
+  if(phase==='ok'&&st[f]!==null&&!all.includes(st[f]))st[f]=null;
+  const h=`<option value="*">${label}</option>`+all.filter(v=>n(v)||st[f]===v).map(v=>`<option value="v${esc(v)}">${esc(v||none)}（${n(v)}）</option>`).join(''),el=$(f);
+  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}
+  el.value=st[f]===null?'*':'v'+st[f];
+}
+function empty(h,p,b){$('nh').textContent=h;$('np').textContent=p;$('nb').innerHTML=b;$('none').hidden=false}
+function render(){
+  const foc=document.activeElement?.id;
+  menu('brand','全部品牌',NOB);menu('type','全部分類',NOT);
+  for(const g of['group','status'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===st[g]);
+  const todo=items.filter(i=>!i.bought),sum=todo.reduce((t,i)=>t+unit(i)*Math.max(1,num(i.qty)||1),0);
+  $('sum').textContent=phase==='load'&&!items.length?'讀取中':`共 ${items.length} 件，還沒買 ${todo.length} 件`+(sum?`，預估 ${yen(sum)}`+(rate?`（${nt(sum)}）`:''):'');
+  const miss=items.filter(i=>!cover(i)).length;$('strip').hidden=!assets||!miss;$('miss').textContent=`還有 ${miss} 件沒有產品照`;
+  $('clr').hidden=!st.q;$('none').hidden=true;
+  const a=st.group,b=a==='type'?'brand':'type',ca=by(a),cb=by(b);
+  const show=items.filter(i=>match(i)).sort((x,y)=>!!x.bought-!!y.bought||ca(x[a]||'',y[a]||'')||cb(x[b]||'',y[b]||'')||(x.at||0)-(y.at||0));
+  shown=show.map(i=>i.id);$('list').replaceChildren(...show.map(card));
+  if($('view').open)draw();
+  if(!show.length){
+    if(phase==='load')empty('讀取清單中','稍等一下。','');
+    else if(phase==='slow')empty('連線比較慢','清單還在讀取，連上後會自動出現。','');
+    else if(phase==='off'&&!items.length)empty('目前讀不到清單','請確認已登入 Claude，再重新打開這個頁面。','');
+    else if(!items.length)empty('還沒有商品','按「新增商品」加入第一件，或把想買的東西傳給 Claude。','<button class="main" type="button" id="first">新增商品</button>');
+    else empty('找不到符合的商品','換個關鍵字，或清除篩選條件再看看。','<button class="ghost" type="button" id="reset">清除搜尋和篩選</button>');
+  }
+  if(foc&&document.activeElement===document.body)$(foc)?.focus({preventScroll:true});
+}
+function toast(msg,fn,after){
+  clearTimeout(tt);undo?.after?.();
+  undo={fn,after};$('toast').firstElementChild.textContent=msg;$('toast').lastElementChild.hidden=!fn;$('toast').hidden=false;
+  tt=setTimeout(()=>{$('toast').hidden=true;undo?.after?.();undo=null},6000);
+}
+const why=e=>e?.code==='quota_exceeded'?'空間滿了，請先刪掉一些商品。':e?.code==='invalid_argument'?'沒有編輯這份清單的權限。':'沒有存成功，請檢查網路後再試一次。';
+const write=(id,fn)=>{const p=(chain.get(id)||Promise.resolve()).catch(()=>{}).then(fn);chain.set(id,p);return p};
+const doc=id=>db.doc('items/'+id);
+async function buy(id){
+  const i=items.find(x=>x.id===id);if(!i||!db)return;
+  const v=!i.bought,swap=b=>{items=items.map(x=>x.id===id?{...x,bought:b}:x);render()};
+  swap(v);
+  try{await write(id,()=>doc(id).update({bought:v}))}catch(e){swap(!v);toast(why(e))}
+}
+/* ---------- 照片 ---------- */
+async function shrink(file){
+  const b=await createImageBitmap(file),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');
+  c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
+  return new Promise((r,j)=>c.toBlob(o=>o?r(o):j(new Error('blob')),'image/jpeg',.9));
+}
+async function send(file){
+  let blob;try{blob=await shrink(file)}catch{throw new Error('這張圖片讀不出來，請換一張 JPG 或 PNG。')}
+  try{return(await assets.upload(blob)).id}catch{throw new Error('照片上傳失敗，請再試一次。')}
+}
+function take(f){if(!f||!/^image\//.test(f.type))return false;shot=f;const m=new Image();m.alt='';m.src=URL.createObjectURL(f);$('prev').replaceChildren(m);return true}
+const image=dt=>[...(dt?.files||[])].find(f=>/^image\//.test(f.type));
+const skipped=new Set();
+const HINT='在圖片上按右鍵，選「複製圖片」\n回來點這裡，按 Ctrl+V 貼上\n（手機長按這裡選「貼上」）';
+const query=i=>i.find||[i.brand,i.name].filter(Boolean).join(' ');
+const google=q=>'https://www.google.com/search?udm=2&q='+encodeURIComponent(q);
+const queue=()=>{const a=st.group,b=a==='type'?'brand':'type',ca=by(a),cb=by(b);return items.filter(i=>!cover(i)&&!skipped.has(i.id)).sort((x,y)=>ca(x[a]||'',y[a]||'')||cb(x[b]||'',y[b]||'')||(x.at||0)-(y.at||0))};
+function step(id){
+  const q=queue(),i=id?items.find(x=>x.id===id):q[0];
+  if(!i){$('fill').close();toast(items.some(x=>!cover(x))?'先補到這裡，跳過的之後再放。':'每件都有產品照了。');return}
+  cur=i.id;sending=false;$('n-err').hidden=true;$('n-file').value='';
+  $('n-no').textContent=`還有 ${items.filter(x=>!cover(x)).length} 件要補`;
+  $('n-name').textContent=[i.brand,i.name].filter(Boolean).join(' ');$('n-find').href=google(query(i));
+  $('zone').textContent=HINT;
+  if(!$('fill').open)$('fill').showModal();
+  $('zone').focus({preventScroll:true});
+}
+async function put(file){
+  if(!file||sending||!cur)return;
+  const id=cur;sending=true;$('n-err').hidden=true;
+  const m=new Image();m.alt='';m.src=URL.createObjectURL(file);$('zone').replaceChildren(m);$('n-no').textContent='上傳中';
+  try{const p=await send(file);await write(id,()=>doc(id).update({photo:p}));items=items.map(x=>x.id===id?{...x,photo:p}:x);render();sending=false;if($('fill').open&&cur===id)setTimeout(()=>{if($('fill').open&&cur===id)step()},500)}
+  catch(e){sending=false;$('n-err').textContent=e.code?why(e):e.message;$('n-err').hidden=false;$('zone').textContent=HINT}
+}
+/* ---------- 大圖與色號 ---------- */
+const here=()=>items.find(x=>x.id===V?.id);
+const spot=i=>{const l=lines(i)[V.l],c=kids(l)[V.s];return{l,c,k:l&&c?keyOf(l,c.c):''}};
+function view(id,at){
+  const i=items.find(x=>x.id===id);if(!i)return;
+  const p=picks(i)[0],L=lines(i);V=at||{id,l:p?L.indexOf(p.l):0,s:p?kids(p.l).indexOf(p.c):0};
+  $('v-sw').scrollLeft=0;draw();if(!$('view').open)$('view').showModal();aim();keep();
+}
+const aim=()=>$('v-sw').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+function draw(){
+  const i=here();if(!i){$('view').close();return}
+  const foc=document.activeElement?.id,L=lines(i),{l,c,k}=spot(i),n=kids(l).length,ph=(k&&i.pics?.[k])||(REMOTE&&(c?.i||l?.i))||(k?'':cover(i)),pg=page(i,l,c),on=k&&(i.picks||[]).includes(k),at=shown.indexOf(i.id);
+  $('v-name').textContent=L.length>1?l.n:[i.brand,i.name].filter(Boolean).join(' ');
+  $('v-sub').textContent=l?[i.brand,l.jp].filter(Boolean).join(' · '):i.type||NOT;
+  const h=ph?(pg?`<a href="${esc(pg)}" target="_blank" rel="noopener" aria-label="到商品網頁">${img(ph)}</a>`:img(ph)):c?`<span class="dot" style="background:${hex(c.h)}"></span>`:art(i);if($('v-pic').dataset.h!==h){$('v-pic').innerHTML=h;$('v-pic').dataset.h=h}
+  $('v-cam').hidden=$('v-tip').hidden=!assets||!!ph;$('v-cam').firstElementChild.textContent=c?`放 ${c.c} 的照片`:'放照片';
+  $('v-l').disabled=!n||V.s===0;$('v-r').disabled=!n||V.s>=n-1;
+  $('v-cap').textContent=c?shade(c):'';$('v-cap').hidden=!c;
+  $('v-lw').hidden=L.length<2;$('v-line').innerHTML=L.map((x,j)=>`<option value="${j}">${esc(x.n)}${num(x.p)?`　${yen(num(x.p))}`:''}</option>`).join('');$('v-line').value=V.l;
+  $('v-sw').hidden=!n;
+  const k0=new Set(kids(l).map(x=>x.i)).size>1&&!kids(l).some(x=>x.ok);
+  $('v-sw').innerHTML=kids(l).map((x,j)=>{const q=keyOf(l,x.c),f=i.pics?.[q]||(REMOTE&&k0?x.i:'');return `<button type="button" id="v-s${j}" data-s="${j}" class="${(i.picks||[]).includes(q)?'on':''}" aria-pressed="${j===V.s}"><i style="background-color:${hex(x.h)}${f?`;background-image:url(${src(f)})`:''}"></i><span>${esc(shade(x))}</span></button>`}).join('');
+  const bits=[],u=pg,p=num(i.price)||num(l?.p);
+  if(p)bits.push(esc(yen(p)+(rate?`（${nt(p)}）`:'')));if(num(i.qty)>1)bits.push('數量 '+num(i.qty));if(i.store)bits.push(esc('在 '+i.store+' 買'));if(i.note)bits.push(esc(i.note));
+  if(u)bits.push(`<a href="${esc(u)}" target="_blank" rel="noopener">${/canmake|cezanne/.test(u)?'官方商品頁':'商品網頁'}</a>`);if(n&&!k0)bits.push(c.ok?'色塊取自官網':'色塊為示意');
+  $('v-meta').innerHTML=bits.join('・');
+  $('v-pick').hidden=!k;$('v-pick').textContent=on?'取消想買這色':'想買這色';$('v-pick').className=on?'ghost':'main';$('v-pick').setAttribute('aria-pressed',!!on);
+  $('v-buy').setAttribute('aria-pressed',!!i.bought);$('v-buy').textContent=i.bought?'已買到（取消）':'已買到';
+  $('v-no').textContent=at<0?'':`${at+1} / ${shown.length}`;$('v-prev').disabled=$('v-next').disabled=shown.length<2;
+  if(foc&&document.activeElement===document.body)$(foc)?.focus({preventScroll:true});
+}
+const turn=d=>{const n=kids(lines(here())[V.l]).length,s=V.s+d;if(s<0||s>=n)return;V.s=s;draw();aim();keep()};
+const go=d=>{const n=shown.length,at=shown.indexOf(V.id);if(n)view(shown[(Math.max(at,0)+d+n)%n])};
+async function pickIt(){
+  const i=here(),{k}=spot(i);if(!k||!db)return;const old=i.picks||[],now=old.includes(k)?old.filter(x=>x!==k):[...old,k],set=v=>{items=items.map(x=>x.id===i.id?{...x,picks:v}:x);render()};
+  set(now);try{await write(i.id,()=>doc(i.id).update({picks:now}))}catch(e){set(old);toast(why(e))}
+}
+async function shot1(file){
+  const i=here();if(!file||!i||sending)return;const{k}=spot(i),id=i.id;sending=true;$('v-cam').hidden=false;$('v-cam').firstElementChild.textContent='上傳中';
+  try{const p=await send(file),d=k?{pics:{[k]:p}}:{photo:p};await write(id,()=>doc(id).update(d));items=items.map(x=>x.id===id?{...x,...(k?{pics:{...x.pics,[k]:p}}:{photo:p})}:x)}
+  catch(e){toast(e.code?why(e):e.message)}
+  sending=false;render();
+  const now=here();if(k&&now?.pics?.[k]&&V.id===id){const l=lines(now)[V.l],nx=kids(l).findIndex((x,j)=>j>V.s&&!now.pics[keyOf(l,x.c)]);if(spot(now).k===k&&nx>0){toast(`${kids(l)[V.s].c} 放好了，接著貼 ${kids(l)[nx].c}`);V.s=nx;draw();aim();keep()}else toast('照片放好了')}
+}
+/* ---------- 表單 ---------- */
+function sug(box,list,input){
+  box.innerHTML=list.map(v=>`<button type="button">${esc(v)}</button>`).join('');box.hidden=!list.length;
+  box.onclick=e=>{const b=e.target.closest('button');if(b){$(input).value=b.textContent;keep();look()}};
+}
+const look=()=>{const b=$('f-brand').value.trim(),n=$('f-name').value.trim();$('look').href=google(edit?.find&&edit.name===n&&edit.brand===b?edit.find:[b,n].join(' ').trim()||'日本 藥妝')};
+function form(id,draft){
+  if(!db){toast('清單還沒連上，請稍後再試。');return}
+  const i=id?items.find(x=>x.id===id):null;if(id&&!i)return;
+  edit=i;shot=null;
+  $('ft').textContent=i?'編輯商品':'新增商品';$('del').hidden=!i;$('err').hidden=true;$('f-file').value='';
+  for(const f of FIELDS)$('f-'+f).value=draft?draft[f]??'':i?(i[f]||''):f==='qty'?1:f==='type'?st.type||'':f==='brand'?st.brand||'':'';
+  const uniq=f=>[...new Set(items.map(x=>x[f]).filter(Boolean))].sort(by(f));
+  sug($('s-brand'),uniq('brand'),'f-brand');sug($('s-type'),[...new Set([...uniq('type'),...TYPES])],'f-type');
+  $('photo').hidden=!assets;$('prev').innerHTML=pic(i||{});look();
+  if(!$('dlg').open)$('dlg').showModal();
+  if(!i&&!draft)$('f-name').focus();
+}
+const fail=m=>{$('err').textContent=m;$('err').hidden=false;$('err').scrollIntoView({block:'nearest'})};
+async function save(e){
+  e.preventDefault();if(busy)return;
+  const d={};for(const f of FIELDS)d[f]=$('f-'+f).value.trim();
+  if(!d.name){fail('請填商品名稱。');$('f-name').focus();return}
+  if(d.url&&!link(d.url)){fail('商品連結要以 https:// 開頭。');$('f-url').focus();return}
+  d.price=num(d.price);d.qty=Math.max(1,Math.round(num(d.qty))||1);
+  const was=edit;let old='';
+  busy=true;$('save').disabled=true;$('save').textContent='儲存中';$('err').hidden=true;
+  try{
+    if(shot&&assets){try{d.photo=await send(shot)}catch(x){fail(x.message);return}old=was?.photo||''}
+    if(was)await write(was.id,()=>doc(was.id).update(d));
+    else await db.collection('items').add({photo:'',...d,bought:false,at:Date.now()});
+    if(old)assets.delete(old).catch(()=>{});
+    $('dlg').close();toast(was?'已更新':'已加入清單');
+  }catch(x){fail(why(x))}
+  finally{busy=false;$('save').disabled=false;$('save').textContent='儲存'}
+}
+async function del(){
+  const i=edit;if(!i||busy)return;const{id,...body}=i;$('dlg').close();
+  try{await write(id,()=>doc(id).delete());toast('已刪除「'+i.name+'」',()=>write(id,()=>doc(id).set(body)).catch(e=>toast(why(e))),()=>{if(i.photo&&assets)assets.delete(i.photo).catch(()=>{})})}
+  catch(e){toast(why(e))}
+}
+const draft=()=>{const d={};for(const f of FIELDS)d[f]=$('f-'+f).value;return d};
+const keep=()=>window.claude?.hot?.snapshot?.(()=>({st:{...st},form:$('dlg').open?{id:edit?.id||'',d:draft()}:null,view:$('view').open?V:null}));
+
+$('q').addEventListener('input',()=>{st.q=$('q').value;render();keep()});
+$('clr').onclick=()=>{$('q').value=st.q='';render();$('q').focus()};
+$('add').onclick=()=>form();
+for(const f of['type','brand'])$(f).onchange=()=>{const v=$(f).value;st[f]=v==='*'?null:v.slice(1);render();keep()};
+for(const g of['group','status'])$(g).onclick=e=>{const b=e.target.closest('button');if(b){st[g]=b.dataset.v;render();keep()}};
+$('list').onclick=e=>{const t=s=>e.target.closest(`[data-${s}]`)?.dataset[s];if(t('buy'))buy(t('buy'));else if(t('open'))view(t('open'))};
+$('v-end').onclick=()=>$('view').close();$('view').addEventListener('close',()=>{keep();$('o-'+V?.id)?.focus({preventScroll:true})});
+$('v-l').onclick=()=>turn(-1);$('v-r').onclick=()=>turn(1);$('v-prev').onclick=()=>go(-1);$('v-next').onclick=()=>go(1);
+$('v-line').onchange=()=>{V.l=+$('v-line').value;V.s=0;draw();aim();keep()};
+$('v-sw').onclick=e=>{const b=e.target.closest('[data-s]');if(b){V.s=+b.dataset.s;draw();aim();keep()}};
+$('v-pick').onclick=pickIt;$('v-buy').onclick=()=>buy(V.id);$('v-edit').onclick=()=>{const id=V.id;$('view').close();form(id)};
+$('v-file').onchange=()=>{shot1($('v-file').files[0]);$('v-file').value=''};
+$('view').addEventListener('keydown',e=>{if(e.target.matches('select'))return;if(e.key==='ArrowLeft')turn(-1);if(e.key==='ArrowRight')turn(1)});
+$('view').addEventListener('dragover',e=>e.preventDefault());$('view').addEventListener('drop',e=>{e.preventDefault();shot1(image(e.dataTransfer))});
+$('go').onclick=()=>{skipped.clear();step()};
+$('n-file').onchange=()=>put($('n-file').files[0]);
+$('n-skip').onclick=()=>{if(sending)return;skipped.add(cur);step()};
+$('n-end').onclick=()=>$('fill').close();
+$('zone').addEventListener('beforeinput',e=>{if(e.inputType!=='insertFromPaste')e.preventDefault()});
+$('zone').addEventListener('input',()=>{if(!sending)$('zone').textContent=HINT});
+$('fill').addEventListener('dragover',e=>e.preventDefault());
+$('fill').addEventListener('drop',e=>{e.preventDefault();put(image(e.dataTransfer))});
+$('nb').onclick=e=>{if(e.target.id==='first')form();if(e.target.id==='reset'){Object.assign(st,{...S0,group:st.group});$('q').value='';render();keep()}};
+$('form').onsubmit=save;$('form').addEventListener('input',()=>{keep();look()});
+$('cancel').onclick=()=>$('dlg').close();$('del').onclick=del;$('dlg').addEventListener('close',keep);
+$('f-file').onchange=()=>take($('f-file').files[0]);
+document.addEventListener('paste',e=>{const f=image(e.clipboardData);if($('fill').open){e.preventDefault();if(f)put(f);else{$('n-err').textContent='剛剛複製的不是圖片。請在圖片上按右鍵，選「複製圖片」。';$('n-err').hidden=false}return}if(!f)return;e.preventDefault();if($('view').open&&assets)shot1(f);else if($('dlg').open&&assets)take(f);else toast('先按「放照片」，再貼上。')});
+$('dlg').addEventListener('dragover',e=>{e.preventDefault();$('photo').classList.add('over')});
+$('dlg').addEventListener('dragleave',()=>$('photo').classList.remove('over'));
+$('dlg').addEventListener('drop',e=>{e.preventDefault();$('photo').classList.remove('over');if(assets)take(image(e.dataTransfer))});
+$('toast').lastElementChild.onclick=()=>{clearTimeout(tt);const u=undo;undo=null;$('toast').hidden=true;u?.fn?.()};
+$('rate').onchange=async()=>{const v=num($('rate').value);rate=v;$('rate').value=v||'';render();if(db)try{await write('rate',()=>db.doc('meta/settings').set({rate:v}))}catch(e){toast(why(e))}};
+
+let pend=null,pendV=null;
+function start(s){if(s?.st){Object.assign(st,s.st);$('q').value=st.q}pend=s?.form||null;pendV=s?.view||null;render()}
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data??{});
+
+CAT={
+"canmake-blush":[{"k":"cream","n":"奶油腮紅","jp":"クリームチーク","p":638,"u":"https://www.canmake.com/item/detail/69/","s":[{"c":"05","n":"スウィートアプリコット","h":"#ea554f","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/10/B00_69_col05_img_00.jpg"},{"c":"16","n":"アーモンドテラコッタ","h":"#be4c41","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/10/B00_69_col16_img_00.jpg"},{"c":"21","n":"タンジェリンティー","h":"#d15e59","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/10/B00_69_col21_img_00.jpg"},{"c":"23","n":"キューピッドピンク","h":"#f3b3c1","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/10/B00_69_col23_img_00.jpg"},{"c":"24","n":"ピーチムース","h":"#e57878","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/CreamCheek24_RGB.jpg"},{"c":"25","n":"さくらんぼホイップ","h":"#bf6070","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Cream-Cheek25_RGB.jpg"}]},{"k":"clear","n":"透色奶油腮紅","jp":"クリームチーク(クリアタイプ)","p":638,"u":"https://www.canmake.com/item/detail/126/","s":[{"c":"CL01","n":"クリアレッドハート","h":"#e0032e","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/10/B00_126_colCL01_img_00.jpg"}]},{"k":"pearl","n":"珠光奶油腮紅","jp":"クリームチーク(パールタイプ)","p":638,"u":"https://www.canmake.com/item/detail/129/","s":[{"c":"P01","n":"ピーチダズル","h":"#d46f7a","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_129_colP01_img_00.jpg"},{"c":"P05","n":"ペールライラック","h":"#d999b3","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_129_colP05_img_00.jpg"},{"c":"P06","n":"スウィートコーラル","h":"#e99097","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_129_colP06_img_00.jpg"},{"c":"P07","n":"ストロベリーキャンディ","h":"#ee989d","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Cream-Cheek-Pearl-TypeP07_RGB.jpg"}]},{"k":"fleur","n":"花漾腮紅","jp":"グロウフルールチークス","p":880,"u":"https://www.canmake.com/item/detail/72/","s":[{"c":"01","n":"ピーチフルール","h":"#e9a4a2","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_72_col01_img_01.jpg"},{"c":"02","n":"アプリコットフルール","h":"#eba4a8","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_72_col02_img_01.jpg"},{"c":"17","n":"いちごミルクフルール","h":"#e5a5a7","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/e7497608d7d2221b591ea45ec5bed8a2.jpg"},{"c":"18","n":"ももホイップフルール","h":"#edb3b1","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_72_col18_img_01-1.jpg"},{"c":"19","n":"さくらんぼソーダフルール","h":"#d89a9f","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Glow-Fleur-Cheeks19_RGB.jpg"},{"c":"20","n":"バニラローズフルール","h":"#eac8c4","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/7373af24459149586ae522788a01762a.jpg"}]},{"k":"blend","n":"花漾四色腮紅","jp":"グロウフルールチークス(ブレンドタイプ)","p":880,"u":"https://www.canmake.com/item/detail/145/","s":[{"c":"B01","n":"コットンコーラル","h":"#e5b8a9","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_145_colB01_img_00.jpg"},{"c":"B02","n":"ローズバレリーナ","h":"#e1b3b7","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_145_colB02_img_00.jpg"},{"c":"B03","n":"ラベンダードリーム","h":"#eac5d3","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/B00_145_colB03_img_00.jpg"}]},{"k":"powder","n":"單色粉餅腮紅","jp":"パウダーチークス","p":660,"u":"https://www.canmake.com/item/detail/183/","s":[{"c":"P01","n":"パワフルピンク","h":"#ee7994","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/83cad52c8f05cd835503ec0ada6b83af.jpg"},{"c":"P02","n":"リトルシャイピンク","h":"#f6bed7","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/98b84cd780f0d594faa8e680e3a7dc2a.jpg"},{"c":"P03","n":"チアフルピーチ","h":"#f4a69c","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/b1b318e5b753f599a094dda2407571cf.jpg"},{"c":"P05","n":"クラッシーモーヴピンク","h":"#ce7b8b","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/00f403f80704fd1ab3210ec9e9c30464.jpg"},{"c":"P06","n":"ジューシーコーラル","h":"#e57878","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/PW06_RGB.jpg"},{"c":"P07","n":"フェイバリッドチェリー","h":"#d57682","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Powder-Cheeks-07_RGB.jpg"},{"c":"P40thx","n":"キューティーベリー","h":"#e6849a","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/PowderCheeks_P40thx_RGB.jpg"}]},{"k":"grad","n":"漸層腮紅","jp":"グラデーションチークス","p":990,"u":"https://canmake.com/item/detail/%E3%82%B0%E3%83%A9%E3%83%87%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%81%E3%83%BC%E3%82%AF%E3%82%B9","s":[{"c":"01","n":"ベリーヨーグルト","h":"#e0b9ca","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2026/02/GradationCheeks01_RGB.jpg"},{"c":"02","n":"モモミルクティー","h":"#e6b5ab","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2026/02/GradationCheeks02_RGB.jpg"},{"c":"03","n":"メロウブロッサム","h":"#e2b5bb","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2026/02/Gradation-Cheeks-03_RGB.jpg"}]}],
+"canmake-eyeliner":[{"k":"creamy","n":"極細眼線膠筆","jp":"クリーミータッチライナー","p":715,"u":"https://www.canmake.com/item/detail/creamy-touch-liner/","s":[{"c":"01","n":"ディープブラック","h":"#000000","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col01_img_00.jpg"},{"c":"02","n":"ミディアムブラウン","h":"#653920","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col02_img_00.jpg"},{"c":"03","n":"ダークブラウン","h":"#402c25","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col03_img_00.jpg"},{"c":"04","n":"ガーネットバーガンディ","h":"#75161c","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col04_img_00.jpg"},{"c":"06","n":"フォギープラム","h":"#854c53","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col06_img_00.jpg"},{"c":"07","n":"アズキブラウン","h":"#401109","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col07_img_00.jpg"},{"c":"09","n":"ダージリンピンク","h":"#ab6e6b","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col09_img_00.jpg"},{"c":"11","n":"クラウディーグレー","h":"#85695c","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col011_img_00.jpg"},{"c":"15","n":"カプチーノピンク","h":"#b9856f","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_36_col15_img_00.jpg"},{"c":"16","n":"プリティミルクティー","h":"#c16f60","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Creamy-Touch-Liner16_RGB.jpg"},{"c":"17","n":"キャンディピンク","h":"#d6657b","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Creamy-Touch-Liner-17_RGB.jpg"},{"c":"18","n":"ラブリーチェリー","h":"#a5494d","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Creamy-Touch-Liner-18_RGB.jpg"}]},{"k":"sheer","n":"透色眼線膠筆","jp":"クリーミータッチライナー シアー","p":715,"u":"https://www.canmake.com/en/item/detail/creamy-touch-liner-sheer/","s":[{"c":"01","n":"チャーミーピンク","h":"#e79ba0","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/Creamy-Touch-Liner-Sheer-01_RGB.jpg"},{"c":"40th","n":"トゥルーレッド","h":"#df7f80","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_202_common_img_01.jpg"}]},{"k":"slim","n":"極細眼線液","jp":"スリムリキッドアイライナー","p":990,"u":"https://www.canmake.com/item/detail/116/","s":[{"c":"01","n":"ブラック","h":"#19181a","i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_116_col01_img_00.jpg"},{"c":"02","n":"ブラウン","h":"#5a3d30","i":"https://www.canmake.com/wp-content/uploads/2025/08/C05_116_col02_img_00.jpg"}]}],
+"canmake-mascara":[{"k":"quick","n":"捲翹睫毛膏","jp":"クイックラッシュカーラー","p":748,"u":"https://www.canmake.com/item/detail/40/","s":[{"c":"透明タイプ","n":"","h":"#ffffff","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_40_col00_img_00.jpg"},{"c":"BK","n":"ブラック","h":"#000000","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_40_colBK_img_00.jpg"},{"c":"BR","n":"ブラウン","h":"#7e4f21","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_40_colBR_img_00.jpg"}]},{"k":"sep","n":"纖細分明睫毛膏","jp":"クイックラッシュカーラーセパレート","p":748,"u":"https://www.canmake.com/item/detail/109/","s":[{"c":"01","n":"クリア","h":"#ffffff","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_109_col01_img_00.jpg"},{"c":"02","n":"ブラック","h":"#000000","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_109_col02_img_00.jpg"},{"c":"03","n":"ブラウン","h":"#7e4f21","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_109_col03_img_00.jpg"}]},{"k":"sniper","n":"極細刷頭睫毛膏","jp":"カールスナイパーマスカラ","p":792,"u":"https://www.canmake.com/item/detail/curl-sniper-mascara/","s":[{"c":"01","n":"ブラック","h":"#19181a","i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_200_col01_img_00_01.jpg"},{"c":"02","n":"ナチュラルブラウン","h":"#5f4538","i":"https://www.canmake.com/wp-content/uploads/2025/08/C02_200_col02_img_00_01.jpg"},{"c":"03","n":"スウィートブラック","h":"#38313a","i":"https://www.canmake.com/wp-content/uploads/2025/08/Curl-Sniper-Mascara-03_CANMAKE_RGB.jpg"}]}],
+"canmake-powder":[{"k":"mfp","n":"棉花糖蜜粉餅","jp":"マシュマロフィニッシュパウダー","p":1034,"u":"https://www.canmake.com/item/detail/marshmallow-finish-powder/","s":[{"c":"MI","n":"マットアイボリーオークル","h":"#ffdfe0","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_62_common_img_01_.jpg"},{"c":"ML","n":"マットライトオークル","h":"#fbe1d3","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_62_common_img_01_.jpg"},{"c":"MB","n":"マットベージュオークル","h":"#e8bd9a","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_62_common_img_01_.jpg"},{"c":"MO","n":"マットオークル","h":"#fbdac7","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_62_common_img_01_.jpg"}]},{"k":"abloom","n":"棉花糖蜜粉餅 Abloom","jp":"マシュマロフィニッシュパウダー ～Abloom～","p":1034,"u":"https://www.canmake.com/item/detail/131/","s":[{"c":"01","n":"ディアレストブーケ","h":"#e8d9d2","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_131_common_img_00.jpg"},{"c":"02","n":"サクラチュール","h":"#fcd6d8","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_131_common_img_00.jpg"},{"c":"03","n":"プルメリアリース","h":"#f3e8cc","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_131_common_img_00.jpg"}]},{"k":"illumi","n":"光感蜜粉餅 Abloom","jp":"イルミネイティングフィニッシュパウダー ～Abloom～","p":1034,"u":"https://www.canmake.com/item/detail/182/","s":[{"c":"01","n":"ハイドレンジアガーデン","h":"#d3cbdc","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_182_common_img_00.jpg"},{"c":"02","n":"エメラルドハーバリウム","h":"#e2cfcd","ok":1,"i":"https://www.canmake.com/wp-content/uploads/2025/08/A03_182_common_img_00.jpg"}]}],
+"cezanne-highlighter":[{"k":"pgn","n":"珠光打亮餅 N","jp":"パールグロウハイライトN","p":748,"u":"https://www.cezanne.co.jp/lineup/4939553530817/","s":[{"c":"03","n":"オーロラミント","h":"#d9ebe4","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530817/img1_01.png"},{"c":"05","n":"ムーンベージュ","h":"#ecdcc6","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530817/img1_02.png"}]},{"k":"pg","n":"珠光打亮餅","jp":"パールグロウハイライト","p":660,"u":"https://www.cezanne.co.jp/lineup/4939553041122/","s":[{"c":"01","n":"シャンパンベージュ","h":"#f1e2cd","i":"https://www.cezanne.co.jp/uploads/lineup/4939553041122/img1_01.png"},{"c":"04","n":"シェルピンク","h":"#f3d3d3","i":"https://www.cezanne.co.jp/uploads/lineup/4939553041122/img1_04.png"}]},{"k":"tone","n":"霧面柔光打亮餅","jp":"トーンフィルターハイライト","p":693,"u":"https://www.cezanne.co.jp/lineup/4939553530299/","s":[{"c":"01","n":"フィルターベージュ","h":"#f2dfca","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530299/img1_01.png"},{"c":"02","n":"フィルターピンク","h":"#f5d5d8","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530299/img1_02.png"},{"c":"03","n":"フィルターマット","h":"#f7f2ec","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530299/img1_03.png"}]}],
+"cezanne-concealer-01":[{"k":"crayon","n":"遮瑕蠟筆 UV","jp":"コンシーラークレヨンUV","p":638,"u":"https://www.cezanne.co.jp/lineup/4939553041177/","s":[{"c":"00","n":"明るいベージュ系","h":"#efcfb2","i":"https://www.cezanne.co.jp/uploads/lineup/4939553041177/img1_00.png"},{"c":"01","n":"ベージュ系","h":"#e3ba98","i":"https://www.cezanne.co.jp/uploads/lineup/4939553041177/img1_01.png"}]},{"k":"stretch","n":"高遮瑕液","jp":"ストレッチカバーコンシーラー","p":660,"u":"https://www.cezanne.co.jp/lineup/4939553041986/","s":[{"c":"10","n":"ライト系","h":"#f0d2b0","i":"https://www.cezanne.co.jp/uploads/lineup/4939553041986/img1_10.png"},{"c":"20","n":"ナチュラル系","h":"#e6bd9f","i":"https://www.cezanne.co.jp/uploads/lineup/4939553041986/img1_20.png"}]},{"k":"bright","n":"校色遮瑕液","jp":"ブライトカラーシーラー","p":748,"u":"https://www.cezanne.co.jp/lineup/4939553530084/","s":[{"c":"00","n":"メリハリホワイト","h":"#f7f4ef","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530084/img1_00.png"},{"c":"10","n":"クリアブルー","h":"#cfdcee","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530084/img1_01.png"},{"c":"20","n":"レタッチグリーン","h":"#d3e3cc","i":"https://www.cezanne.co.jp/uploads/lineup/4939553530084/img1_20.png"}]}],
+"calypso-magic-concealer":[{"k":"magic","n":"Magic Concealer E","jp":"マジックコンシーラー E","p":1650,"u":"","s":[{"c":"サーモンベージュ","n":"","h":"#eab796","i":"https://fitter.cosme.net/media/product/10253/skuimg_968220.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1173400/"},{"c":"ピンクベージュ","n":"","h":"#efc6b2","i":"https://fitter.cosme.net/media/product/10253/skuimg_968218.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1173399/"},{"c":"イエローベージュ","n":"","h":"#ecca9f","i":"https://fitter.cosme.net/media/product/10253/skuimg_968222.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1173401/"},{"c":"グロッシーベージュ","n":"","h":"#f1d5bb","i":"https://fitter.cosme.net/media/product/10253/skuimg_968224.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1173402/"}]}],
+"tirtir-cushion":[{"k":"red","n":"Mask Fit 紅色氣墊","jp":"MASK FIT RED CUSHION","p":2970,"u":"","s":[{"c":"17C","n":"PORCELAIN","h":"#f3dccb","i":"https://fitter.cosme.net/media/product/10217/skuimg-d_48916.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1107959/"},{"c":"21C","n":"COOL IVORY","h":"#efd2c0","i":"https://fitter.cosme.net/media/product/10217/skuimg_987561.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1182964/"},{"c":"21N","n":"IVORY","h":"#edcfb5","i":"https://fitter.cosme.net/media/product/10217/skuimg-d_48920.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1107958/"},{"c":"21W","n":"NATURAL IVORY","h":"#eccda9","i":"https://fitter.cosme.net/media/product/10217/skuimg_987568.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1182971/"},{"c":"23N","n":"SAND","h":"#e2bd9b","i":"https://fitter.cosme.net/media/product/10217/skuimg-d_48921.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1107957/"}]}],
+"seika-shampoo":[{"k":"s","n":"洗髮精 400ml","jp":"Seika 全 シャンプー 400ml","p":2398,"u":"https://www.cosme.net/variations/1218891/","i":"https://fitter.cosme.net/media/product/10278/skuimg_1056789.jpg?target=1200x1200","s":[]}],
+"seika-hairmask":[{"k":"c","n":"護髮 400ml","jp":"Seika 全 コンディショナー 400ml","p":2398,"u":"https://www.cosme.net/variations/1219241/","i":"https://fitter.cosme.net/media/product/10278/skuimg_1057353.jpg?target=1200x1200","s":[]}],
+"lululun-hydra-eye":[{"k":"e","n":"Hydra 眼膜 12 枚","jp":"ルルルン ハイドラ アイ フィラー","p":1320,"u":"https://www.cosme.net/variations/1223886/","i":"https://fitter.cosme.net/media/product/10281/skuimg_1064531.jpg?target=1200x1200","s":[]}],
+"ihada-sleeping-mask":[{"k":"n","n":"睡眠面膜 70g","jp":"イハダ 薬用ナイトパック","p":1980,"u":"https://www.cosme.net/variations/1152240/","i":"https://fitter.cosme.net/media/product/10242/skuimg_946841.jpg?target=1200x1200","s":[]}],
+"attenir-cleansing-oil":[{"k":"o","n":"卸妝油","jp":"スキンクリア クレンズ オイル アロマタイプ","p":0,"u":"https://www.cosme.com/products/detail.php?product_id=312644","i":"https://www.cosme.com/upload/save_image/product/00/31/26/43/312643_1.jpg","s":[]}],
+"salonia-metal-comb":[{"k":"m","n":"金屬刮痧梳","jp":"グロッシーケア メタルカッサコーム","p":2970,"u":"","i":"","s":[{"c":"シルバー","n":"","h":"#c9c9cc","i":"https://fitter.cosme.net/media/product/10284/skuimg_1072105.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1228869/"},{"c":"ピンク","n":"","h":"#e6b9bd","i":"https://fitter.cosme.net/media/product/10284/skuimg_1072106.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1228870/"}]}],
+"kissme-mascara-remover":[{"k":"r","n":"睫毛卸除液","jp":"ヒロインメイク スピーディーマスカラリムーバー","p":924,"u":"","i":"","s":[{"c":"水色ボトル","n":"","h":"#a9d5e6","i":"https://fitter.cosme.net/media/product/10124/skuimg_1068924.jpg?target=1200x1200","u":"https://www.cosme.net/variations/939936/"},{"c":"ピンクボトル","n":"","h":"#f0b6c6","i":"https://fitter.cosme.net/media/product/10124/skuimg_926566.jpg?target=1200x1200","u":"https://www.cosme.net/variations/1151533/"}]}],
+"calamee-makeup-keep-pack":[{"k":"p","n":"持妝局部面膜 50 枚","jp":"Calamee メイクキープスクエアパック","p":990,"u":"https://www.cosme.net/products/10270230/","i":"https://fitter.cosme.net/media/product/10270/skuimg_1028084.jpg?target=1200x1200","s":[]}],
+"mentholatum-acnes25":[{"k":"a","n":"抗痘霜 16g","jp":"メンソレータム アクネス25 メディカルクリームEXa","p":1320,"u":"https://sundrug-online.com/zh-hant/products/4987241192823","i":"https://sundrug-online.com/cdn/shop/files/4987241192823.jpg","s":[]}],
+"stain-remover-pen":[{"k":"t","n":"去漬筆（參考款）","jp":"エポックケミカル シミトリ01 無香料","p":0,"u":"https://sundrug-online.com/zh-hant/products/4560103145702","i":"https://sundrug-online.com/cdn/shop/files/4560103145702.jpg","s":[]}],
+"rosyrosa-puff":[{"k":"p3","n":"多用途粉底撲 3 入","jp":"マルチファンデパフ 3P","p":946,"u":"https://maquia.hpplus.jp/cosme/175527/","i":"https://img-maquia.hpplus.jp/common/medium/image/ea/ea717e26-c5f3-4ea5-b489-ffd919ac71cf-700x700.jpg","s":[]},{"k":"sl","n":"多用途粉底撲 薄型 2 入","jp":"マルチファンデパフ2P \u003cスリム>","p":550,"u":"https://maquia.hpplus.jp/cosme/168155/","i":"https://img-maquia.hpplus.jp/common/medium/image/b1/b1bfebf1-a0bf-4221-8002-56417db36806-700x700.jpg","s":[]},{"k":"fx","n":"定妝粉撲","jp":"メイクフィックスパフ","p":638,"u":"https://maquia.hpplus.jp/cosme/164343/","i":"https://img-maquia.hpplus.jp/common/medium/image/f6/f663a32c-a6e9-44eb-9bc2-719590063bbb-700x700.jpg","s":[]},{"k":"mf","n":"小粉撲 3 入","jp":"マイクロファイバーパフ 3P","p":550,"u":"https://maquia.hpplus.jp/cosme/164150/","i":"https://img-maquia.hpplus.jp/common/medium/image/e1/e19a4efc-1cfd-4fa4-8c47-a474fb6edb1d-443.84813850309x443.84813850309.jpg","s":[]}]
+};render();
+
+(async()=>{
+  const slow=setTimeout(()=>{if(phase==='load'){phase='slow';render()}},10000);
+  const off=()=>{clearTimeout(slow);if(phase!=='ok')phase='off';render()};
+  if(!window.claude?.use){off();return}
+  window.claude.use('assets').then(a=>{assets=a;$('photo').hidden=!a;render()}).catch(()=>{});
+  try{db=await window.claude.use('db')}catch{}
+  if(!db){off();return}
+  db.collection('items').onSnapshot(s=>{
+    items=s.docs.map(d=>({...d.data(),id:d.id}));
+    if(items.length||!s.metadata.fromCache){clearTimeout(slow);phase='ok'}
+    for(const k of cards.keys())if(!items.some(i=>i.id===k))cards.delete(k);
+    render();
+    if(pend&&phase==='ok'){const p=pend;pend=null;form(p.id,p.d)}else if(pendV&&phase==='ok'){const p=pendV;pendV=null;view(p.id,p)}
+  },()=>{off();toast('和清單的連線中斷了，請重新打開頁面。')});
+  db.doc('meta/settings').onSnapshot(s=>{rate=num(s.exists&&s.data().rate);if(document.activeElement!==$('rate'))$('rate').value=rate||'';render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
